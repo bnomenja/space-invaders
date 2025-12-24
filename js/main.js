@@ -1,3 +1,3 @@
-import { createContainer } from './map.js'
+import { createGameBoard } from './map.js'
 
-createContainer()
+createGameBoard()
