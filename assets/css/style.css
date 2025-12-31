@@ -1,54 +1,88 @@
-body {
+* {
     margin: 0;
     padding: 0;
-    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 80vh;
+    color: #00ff41;
     display: flex;
     justify-content: center;
     align-items: center;
-    background-image: url("../pictures/map.png");
-    background-size: cover;
-    background-position: center;
+    margin: 20px;
+    background-image: url("../pictures/starfield_alpha.png");
     background-repeat: no-repeat;
+    background-size: cover;
     background-attachment: fixed;
-    font-family: 'Arial', sans-serif;
+    font-size: large;
+    font-family: "Orbitron", "Courier New" sans-serif;
+}
+
+.home-container {
+    text-align: center;
+}
+
+.title {
+    font-size: 8vw;
+    font-weight: bold;
+    color: #00ff41;
+    text-shadow: 0 0 20px #00ff41, 0 0 40px #00ff41;
+    margin-bottom: 3vw;
+    letter-spacing: 5px;
+}
+
+.subtitle {
+    font-size: 2.5vw;
+    color: #0ff;
+    margin-bottom: 6vw;
+}
+
+.btn {
+    background: transparent;
+    border: 3px solid #00ff41;
+    color: #00ff41;
+    padding: 2vw 5vw;
+    font-size: 2vw;
+    font-family: "Orbitron", "Courier New" sans-serif;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    box-shadow: 0 0 20px #00ff41;
+    transform: scale(1.20);
 }
 
 .wrapper {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: clamp(15px, 2vmin, 25px);
-    padding: 20px;
-    width: 100%;
-    max-width: 1200px;
+}
+
+#won-popup .pause-content {
+    border: none;
+    box-shadow: none;
 }
 
 .container {
-    position: relative;
-    aspect-ratio: 4 / 3;
-    width: clamp(320px, 85vmin, 1120px);
-    border-radius: 15px;
-    backdrop-filter: blur(5px);
-    box-shadow:
-        0 0 12px rgba(255, 255, 255, 0.25),
-        0 0 30px rgba(255, 255, 255, 0.08);
+    position: fixed;
+    margin-top: auto;
+    width: 500px;
+    aspect-ratio: 9 /13;
+    border-radius: 6px;
+    border-bottom: 7px solid greenyellow;
 }
 
 .data {
+    position: fixed;
+    width: 500px;
     display: flex;
     justify-content: space-around;
     align-items: center;
-    gap: clamp(10px, 2vw, 20px);
-    padding: clamp(8px, 1.5vmin, 15px) clamp(15px, 3vw, 40px);
-    width: clamp(320px, 85vmin, 1120px);
-    aspect-ratio: 8 / 1;
     border-radius: 12px;
-    background: rgba(0, 0, 0, 0.3);
-    backdrop-filter: blur(10px);
-    box-sizing: border-box;
-    box-shadow:
-        0 0 10px rgba(255, 255, 255, 0.3),
-        0 0 25px rgba(255, 255, 255, 0.12);
 }
 
 .score,
@@ -58,14 +92,100 @@ body {
     display: flex;
     flex-direction: row;
     align-items: center;
-    gap: clamp(5px, 1vw, 10px);
+    margin: 5px;
     font-weight: bold;
-    color: #f0f0f0;
-    font-size: clamp(0.75rem, 2vmin, 1.1rem);
-    white-space: nowrap;
+    color: greenyellow;
 }
 
 .heart {
-    width: clamp(20px, 3vmin, 30px);
-    height: clamp(20px, 3vmin, 30px);
+    width: 30px;
+    height: 30px;
+}
+
+.pause-popup {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.65);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.pause-content {
+    border: 3px solid #00ff41;
+    border-radius: 15px;
+    padding: 5vw;
+    text-align: center;
+    box-shadow: 0 0 30px rgba(0, 255, 65, 0.5);
+    background-color: rgba(0, 0, 0, 0.12);;
+}
+
+
+.pause-title {
+    font-size: 5vw;
+    color: #00ff41;
+    text-shadow: 0 0 20px #00ff41;
+    margin-bottom: 4vw;
+}
+
+.pause-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 2vw
+}
+
+.pause-btn {
+    background: transparent;
+    border: 2px solid #00ff41;
+    color: #00ff41;
+    padding: 2vw 4vw;
+    font-size:2vw;
+    font-family: "Orbitron", "Courier New" sans-serif;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+
+.pause-btn:hover {
+    box-shadow: 0 0 20px #00ff41;
+    transform: translateY(-5px);
+}
+
+.restart-btn {
+    border-color: #ffaa00;
+    color: #ffaa00;
+}
+
+.restart-btn:hover {
+    box-shadow: 0 0 20px #ffaa00;
+}
+
+.quit-btn {
+    border-color: #ff0040;
+    color: #ff0040;
+}
+
+.quit-btn:hover {
+    box-shadow: 0 0 20px #ff0040;
+}
+
+/* fusée */
+#rocket {
+    background-repeat: no-repeat;
+    width: 50px;
+    height: 50px;
+    margin-top: 130%;
+    margin-left: 46%;
+    background-image: url("../pictures/fusée.png");
+    background-size: contain;
+    will-change: transform;
+}
+
+.projectile {
+    height: 40px;
+    width: auto;
+    position: fixed;
+    will-change: transform;
 }

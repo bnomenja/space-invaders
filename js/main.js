@@ -1,3 +1,3 @@
-import { createGameBoard } from './map.js'
+import { renderStart } from "./map.js";
 
-createGameBoard()
+renderStart()
