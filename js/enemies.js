@@ -273,7 +273,6 @@ export function gameLoop(container) {
     configEnemies.leftWall = detContainer.left;
     configEnemies.rightWall = detContainer.right;
     configEnemies.bottomWall = detContainer.bottom;
-
     moveBullets();
     moveTheEnemies();
     enemyDie();
@@ -301,7 +300,6 @@ export function InitlizeTheEnemies(container) {
         en.create(configEnemies.containerEnemies, i);
         configEnemies.arrOfEnemies.push(en);
     }
-
     container.append(configEnemies.containerEnemies);
     enemiesShots();
 }
